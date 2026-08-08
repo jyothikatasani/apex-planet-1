@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplex Bites - Zomato / Swiggy Clone</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=9">
+</head>
+
+<body>
+
+    <!-- Overlay for sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sticky Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container container">
+            <div class="logo">
+                <i class='bx bx-restaurant'></i>
+                <span>Aplex Bites</span>
+            </div>
+
+            <div class="nav-actions">
+                <div class="search-container nav-search">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="nav-search-input" placeholder="Search for restaurant, cuisine or a dish">
+                </div>
+
+                <button class="cart-btn" id="cart-btn">
+                    <i class='bx bx-cart'></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                    <span class="cart-text">Cart</span>
+                </button>
+                <div class="profile-btn">
+                    <i class='bx bx-user-circle'></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Cart -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be rendered here via JS -->
+            <div class="empty-cart-state" id="empty-cart-state">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-cart-7359557-6024626.png"
+                    alt="Empty Cart">
+                <p>Your cart is empty</p>
+                <span>Good food is always cooking!</span>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Header / Hero Section -->
+    <header class="hero">
+        <div class="hero-content container">
+            <h1>Discover the best food & drinks</h1>
+            <p>Order food from favourite restaurants near you.</p>
+            <div class="hero-search search-container">
+                <i class='bx bx-search'></i>
+                <input type="text" id="hero-search-input" placeholder="Search for restaurant, cuisine or a dish">
+                <button class="search-btn" id="hero-search-btn">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Search Results Section (Hidden by default) -->
+        <section id="search-results-section" class="section container hidden" style="display: none;">
+            <h2 class="section-title">Search Results for "<span id="search-query-display"></span>"</h2>
+            <div class="grid-container" id="search-results-grid"></div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section section container">
+            <h2 class="section-title">Eat what makes you happy</h2>
+            <div class="categories-carousel" id="categories-carousel">
+                <!-- Categories rendered here -->
+            </div>
+        </section>
+
+        <!-- Trending Offers (Banner) -->
+        <section class="offers-section section container">
+            <div class="offer-banner">
+                <div class="offer-content">
+                    <h3>Get 50% OFF</h3>
+                    <p>On your first order. Use code: <strong>WELCOME50</strong></p>
+                    <button class="btn btn-primary">Order Now</button>
+                </div>
+                <div class="offer-img">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80"
+                        alt="Delicious Food">
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Restaurants Section -->
+        <section class="restaurants-section section container">
+            <h2 class="section-title">Featured Restaurants</h2>
+            <div class="grid-container" id="restaurants-grid">
+                <!-- Restaurant Cards rendered here -->
+            </div>
+        </section>
+
+        <!-- Popular Dishes Section -->
+        <section class="dishes-section section container">
+            <h2 class="section-title">Popular Dishes</h2>
+            <p class="section-subtitle">Food you can't resist</p>
+            <div class="dishes-grid" id="dishes-grid">
+                <!-- Dish Cards rendered here -->
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section class="reviews-section section container">
+            <h2 class="section-title">What our customers say</h2>
+            <div class="reviews-grid" id="reviews-grid">
+                <!-- Reviews rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container container">
+            <div class="footer-col">
+                <div class="logo footer-logo">
+                    <i class='bx bx-restaurant'></i>
+                    <span>Aplex Bites</span>
+                </div>
+                <p>Bringing good food into your everyday. That's our mission. Best delivery service in town.</p>
+                <div class="social-links">
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Aplex Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Help & Support</a></li>
+                    <li><a href="#">Partner with us</a></li>
+                    <li><a href="#">Ride with us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Refund & Cancellation</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aplex Bites. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
